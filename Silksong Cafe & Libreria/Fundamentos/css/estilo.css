@@ -1,0 +1,160 @@
+body { /* toda la pagina */
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #3e2723;
+  color: #f5f5f5;
+}
+
+.contenedor { /* caja principal */
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #5d4037;
+  border-radius: 10px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+}
+
+.img1 { /* imagen/logo */
+  width: 150px;
+  height: 150px;
+}
+
+.encabes { /* titulos grandes */
+  margin: 0;
+  font-size: 2rem;
+  color: #ffcc80;
+  text-align: center;
+}
+
+p { /* parrafos */
+  text-align: justify;
+}
+
+.info h1 { /* titulos seccion info */
+  text-align: center;
+  color: #ffcc80;
+}
+
+.browser { /* cajas de info */
+  background: #6d4c41;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.browser h2 { /* subtitulos de cajas */
+  color: #ffe0b2;
+}
+
+table { /* tablas */
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #6d4c41;
+  color: #fff3e0;
+}
+
+th, td { /* celdas */
+  border: 1px solid #3e2723;
+  padding: 8px;
+  text-align: center;
+}
+
+th { /* encabezado de tabla */
+  background: #4e342e;
+}
+
+form { /* formularios */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, textarea { /* campos de texto */
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #3e2723;
+  background: #efebe9;
+  color: #3e2723;
+}
+
+button { /* botones */
+  background: #3e2723;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover { /* hover botones */
+  background: #212121;
+}
+
+#msg { /* mensajes */
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+nav { /* barra de navegacion */
+  background: #3e2723;
+  padding: 12px 0;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+}
+
+nav ul { /* lista de links */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+nav a { /* links del nav */
+  text-decoration: none;
+  color: #ffcc80;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+nav a:hover { /* hover links */
+  background: #5d4037;
+  color: #ffe0b2;
+}
+
+nav .merch-btn { /* boton especial */
+  background: #ffcc80;
+  color: #3e2723;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+nav .merch-btn:hover { /* hover boton */
+  background: #ffe0b2;
+  color: #3e2723;
+}
+
+.recorrido { /* seccion recorrido */
+  margin: 40px auto;
+  text-align: center;
+}
+
+.recorrido h2 { /* titulo recorrido */
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: #4b2e2e;
+}
+
+.video-container { /* contenedor de videos */
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+}

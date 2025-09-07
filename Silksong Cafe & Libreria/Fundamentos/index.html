@@ -1,0 +1,178 @@
+<!DOCTYPE html> <!-- indica que es un documento html5 -->
+<html lang="es"> <!-- documento en espanol -->
+<head>
+  <meta charset="UTF-8"> <!-- permite usar caracteres especiales como ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ajuste para moviles -->
+  <title>Silksong Cafe & Libreria</title> <!-- titulo en la pestana -->
+  <link rel="stylesheet" href="css/estilo.css"> <!-- enlace al archivo css -->
+</head>
+<body>
+  <!-- nav: menu de navegacion -->
+  <nav>
+    <ul>
+      <li><a href="#info">Informacion</a></li> <!-- enlace a la seccion informacion -->
+      <li><a href="#menu">Menu</a></li> <!-- enlace a la seccion menu -->
+      <li><a href="#contacto">Contacto</a></li> <!-- enlace a la seccion contacto -->
+      <li><a href="https://www.teamcherry.com.au/merchandise" target="_blank" class="merch-btn">Merch</a></li> <!-- enlace externo a la pagina oficial de la merch -->
+    </ul>
+  </nav>
+
+  <div class="contenedor">
+    <!-- encabezado -->
+    <div class="encabe">
+      <table> <!-- se usa tabla para alinear logo y titulo -->
+        <tr>
+          <td><img class="img1" src="img/logo.jpg" alt="logo" width="150" height="150"></td> <!-- logo -->
+          <td><h1 class="encabes">Silksong Cafe & Libreria</h1></td> <!-- titulo -->
+        </tr>
+      </table>
+
+      <!-- descripcion del lugar -->
+      <p>
+        En Silksong somos un espacio unico donde la pasion por la
+        lectura y el disfrute de una buena taza de cafe se unen para ofrecerte
+        una experiencia especial. Mas que una cafeteria o una biblioteca,
+        somos un punto de encuentro para amantes del cafe y la lectura.
+      </p>
+    </div>
+
+    <!-- informacion -->
+    <article id="info" class="all-browsers">
+      <div class="info">
+        <h1>Informacion</h1>
+      </div>
+
+      <!-- quienes somos -->
+      <article class="browser">
+        <h2>Quienes somos?</h2>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <p>
+           Cada rincón de Silksong Café & Librería está pensado para que 
+           disfrutes del presente: una conversación tranquila, un café perfecto, 
+           un libro que te lleve a otros mundos. Aquí celebramos los detalles 
+           que hacen la vida más dulce y las experiencias que se quedan en el 
+           corazón.
+          </p>
+          <video src="img/cafe.mp4" width="200" autoplay muted loop></video> <!-- video corto -->
+        </div>
+      </article>
+
+      <!-- nuestra esencia -->
+      <article class="browser">
+        <h2>Nuestra esencia</h2>
+        <p>
+          Queremos que cada visita a Silksong sea una experiencia única. En Silksong
+           Café & Librería creemos firmemente en el poder de las pequeñas cosas: desde
+            el aroma del café recién molido hasta el crujir de las páginas de un libro 
+            que te atrapa. Nuestro objetivo es que cada momento aquí te haga sentir 
+            cómodo, inspirado y con ganas de volver.
+        </p>
+      </article>
+
+      <!-- lo que ofrecemos -->
+      <article class="browser">
+        <h2>Lo que ofrecemos</h2>
+        <ul>
+          <li>☕ Cafeteria: cafe de especialidad, infusiones y postres.</li>
+          <li>📚 Prestamo de libros: titulos disponibles para leer o llevar.</li>
+          <li>🛋️ Espacio acogedor: ambiente tranquilo para leer o trabajar.</li>
+        </ul>
+      </article>
+    </article>
+
+    <!-- recorrido -->
+    <article class="recorrido">
+      <h2>Recorrido</h2>
+      <div class="video-container">
+        <video src="img/recorrido.mp4" width="400" controls></video> <!-- video con controles -->
+      </div>
+    </article>
+
+    <!-- menu en tabla -->
+    <section id="menu">
+      <h2>Menu destacado</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Bebida</th>
+            <th>Precio</th>
+            <th>Tamano</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cafe americano</td>
+            <td>$5.000</td>
+            <td>Mediano</td>
+          </tr>
+          <tr>
+            <td>Capuchino</td>
+            <td>$7.000</td>
+            <td>Grande</td>
+          </tr>
+          <tr>
+            <td>Te chai</td>
+            <td>$6.500</td>
+            <td>Mediano</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- formulario de contacto -->
+    <section id="contacto">
+      <h2>Formulario de contacto</h2>
+      <form id="contactForm">
+        <!-- campo nombre -->
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" required>
+
+        <!-- campo correo -->
+        <label for="email">Correo electronico:</label>
+        <input type="email" id="email" required>
+
+        <!-- campo mensaje -->
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" rows="4" required></textarea>
+
+        <!-- boton enviar -->
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="msg"></p> <!-- mensajes de validacion -->
+    </section>
+  </div>
+
+  <!-- validacion en javascript -->
+  <script>
+    const form = document.getElementById("contactForm"); // selecciona el formulario
+    const msg = document.getElementById("msg"); // selecciona el parrafo de mensajes
+
+    // escucha el evento de envio
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); // evita que se envie automaticamente
+
+      // obtiene valores y elimina espacios extra
+      let nombre = document.getElementById("nombre").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let mensaje = document.getElementById("mensaje").value.trim();
+
+      // verifica campos vacios
+      if (nombre === "" || email === "" || mensaje === "") {
+        msg.textContent = "⚠️ Todos los campos son obligatorios.";
+        msg.style.color = "red";
+
+      // verifica si el correo es valido
+      } else if (!email.includes("@")) {
+        msg.textContent = "⚠️ Ingresa un correo valido.";
+        msg.style.color = "red";
+
+      // si todo esta bien, muestra exito
+      } else {
+        msg.textContent = "✅ Formulario enviado con exito.";
+        msg.style.color = "green";
+        form.reset(); // limpia el formulario
+      }
+    });
+  </script>
+</body>
+</html>
